@@ -59,18 +59,17 @@ def safe_summary(url):
     main = soup.find("main") or soup.body or soup
     if RESTRICTED.search(clean(main.get_text(" ", strip=True))):
         return None
-    pieces, seen = [], set()
-    for el in main.select("h2,h3,h4,p,li"):
+    sections, seen = [], set()
+    for el in main.select("h2,h3,h4"):
         value = clean(el.get_text(" ", strip=True))
-        if len(value) >= 8 and value not in seen:
+        if len(value) >= 2 and value not in seen:
             seen.add(value)
-            pieces.append(value)
-    if not pieces:
+            sections.append(value)
+    if not sections:
         return None
-    summary = "；".join(pieces[:14])
-    if len(summary) > 680:
-        summary = summary[:677].rsplit("；", 1)[0] + "…"
-    return "官方公告重點整理：" + summary
+    # Use section labels to create a concise overview rather than republishing article text.
+    summary = "本次公告涵蓋：" + "、".join(sections[:12]) + "。詳細活動內容與時間請以官方原文為準。"
+    return summary[:420]
 
 def main():
     data = json.loads(DATA_FILE.read_text(encoding="utf-8"))
