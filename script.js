@@ -18,23 +18,18 @@ function render() {
     list.innerHTML = '<p class="state">找不到符合條件的公告。</p>';
     return;
   }
-  list.innerHTML = filtered.map(item => {
-    const action = item.sourceUrl
-      ? `<a class="source-action" href="${escapeHTML(item.sourceUrl)}" target="_blank" rel="noopener noreferrer">點一下看完整資料 ↗</a>`
-      : '<span class="source-action muted">官方原文連結尚未確認</span>';
-    return `
-      <article class="announcement">
-        <time class="date" datetime="${escapeHTML(item.date)}">${formatDate(item.date)}</time>
-        <div class="announcement-content">
-          <h3>${escapeHTML(item.title)}</h3>
-          <p>${escapeHTML(item.summary)}</p>
-          <div class="announcement-meta">
-            <span>資料來源：Garena《三角洲行動》官方公告</span>
-            ${action}
-          </div>
+  list.innerHTML = filtered.map(item => `
+    <article class="announcement">
+      <time class="date" datetime="${escapeHTML(item.date)}">${formatDate(item.date)}</time>
+      <div class="announcement-content">
+        <h3>${escapeHTML(item.title)}</h3>
+        <p>${escapeHTML(item.summary)}</p>
+        <div class="announcement-meta">
+          <span>資料來源：Garena《三角洲行動》官方公告</span>
+          <span class="source-action muted">官方公告重點整理</span>
         </div>
-      </article>`;
-  }).join("");
+      </div>
+    </article>`).join("");
 }
 function escapeHTML(value) {
   return String(value).replace(/[&<>"']/g, char => ({
