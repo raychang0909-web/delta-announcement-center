@@ -18,18 +18,23 @@ function render() {
     list.innerHTML = '<p class="state">找不到符合條件的公告。</p>';
     return;
   }
-  list.innerHTML = filtered.map(item => `
-    <article class="announcement">
-      <time class="date" datetime="${escapeHTML(item.date)}">${formatDate(item.date)}</time>
-      <div class="announcement-content">
-        <h3>${escapeHTML(item.title)}</h3>
-        <p>${escapeHTML(item.summary)}</p>
-        <div class="announcement-meta">
-          <span>資料來源：Garena《三角洲行動》官方公告</span>
-          <span class="source-action">完整原文請以官方公告為準</span>
+  list.innerHTML = filtered.map(item => {
+    const action = item.sourceUrl
+      ? `<a class="source-action" href="${escapeHTML(item.sourceUrl)}" target="_blank" rel="noopener noreferrer">點一下看完整資料 ↗</a>`
+      : '<span class="source-action muted">官方原文連結尚未確認</span>';
+    return `
+      <article class="announcement">
+        <time class="date" datetime="${escapeHTML(item.date)}">${formatDate(item.date)}</time>
+        <div class="announcement-content">
+          <h3>${escapeHTML(item.title)}</h3>
+          <p>${escapeHTML(item.summary)}</p>
+          <div class="announcement-meta">
+            <span>資料來源：Garena《三角洲行動》官方公告</span>
+            ${action}
+          </div>
         </div>
-      </div>
-    </article>`).join("");
+      </article>`;
+  }).join("");
 }
 function escapeHTML(value) {
   return String(value).replace(/[&<>"']/g, char => ({
@@ -41,7 +46,8 @@ fetch("./announcements.json")
   .then(response => { if (!response.ok) throw new Error("公告資料讀取失敗"); return response.json(); })
   .then(data => {
     announcements = (data.announcements || []).slice().sort((a,b) => b.date.localeCompare(a.date));
-    sourceNote.textContent = `資料來源：${data.source || "Garena《三角洲行動》官方公告"}。資料整理日期：${data.updatedAt || "未提供"}。本站提供公告重點概括；完整內容及最新異動請以官方公告為準。`;
+    const checked = data.lastCheckedAt ? `最後檢查：${data.lastCheckedAt}（台灣時間）` : "尚無自動檢查紀錄";
+    sourceNote.textContent = `資料來源：${data.source || "Garena《三角洲行動》官方公告"}。資料更新日期：${data.updatedAt || "未提供"}。每天 17:00 自動檢查；${checked}。僅收錄通過安全篩選的公告。`;
     render();
   })
   .catch(() => {
