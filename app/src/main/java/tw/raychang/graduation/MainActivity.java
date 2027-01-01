@@ -13,7 +13,7 @@ import android.widget.*;
 import java.util.Locale;
 
 public class MainActivity extends Activity {
-    private final long target = 180 aL;
+    private final long target = 1812582000000L;
     private final Handler handler = new Handler();
     private TextView days, hours, minutes, seconds, status;
     private LinearLayout root;
