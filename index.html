@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#071426">
+  <meta name="description" content="三角洲行動官方更新公告整理，提供發布日期、公告標題與重點摘要。">
+  <title>三角洲公告站｜更新公告整理</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./"><span class="brand-mark">Δ</span><span>三角洲公告站<small>DELTA ANNOUNCEMENT CENTER</small></span></a>
+    <span class="top-label">公告整理・繁體中文</span>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">UPDATE ARCHIVE</p>
+        <h1>更新公告<br><em>一站整理</em></h1>
+        <p class="intro">集中查看近期公告。每則內容附上發布日期與重點概括，快速掌握版本、活動和修正資訊。</p>
+      </div>
+      <div class="hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="delta-symbol">Δ</div><span class="art-caption">FIELD<br>REPORT / 01</span></div>
+    </section>
+    <section class="archive">
+      <div class="section-heading"><div><p class="eyebrow">LATEST REPORTS</p><h2>公告列表</h2></div><div class="count" id="count">載入中…</div></div>
+      <div class="toolbar"><label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="搜尋公告標題或內容…" autocomplete="off"></label><span class="sort-note">依發布日期排序</span></div>
+      <div id="announcement-list" class="announcement-list" aria-live="polite"><p class="state">正在載入公告…</p></div>
+      <p class="source-note" id="source-note"></p>
+    </section>
+  </main>
+  <footer><span>三角洲公告站</span><span>非官方整理頁面・資訊以官方公告為準</span></footer>
+  <script src="script.js"></script>
+</body>
+</html>
