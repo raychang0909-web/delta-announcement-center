@@ -26,7 +26,9 @@ function render() {
         <p>${escapeHTML(item.summary)}</p>
         <div class="announcement-meta">
           <span>資料來源：Garena《三角洲行動》官方公告</span>
-          <span class="source-action muted">官方公告重點整理</span>
+          ${item.sourceUrl
+            ? `<a class="source-action" href="${escapeHTML(item.sourceUrl)}" target="_blank" rel="noopener noreferrer">點一下看完整資料 ↗</a>`
+            : `<span class="source-action muted">完整官方原文連結尚未取得</span>`}
         </div>
       </div>
     </article>`).join("");
