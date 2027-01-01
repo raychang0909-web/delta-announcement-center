@@ -12,6 +12,7 @@ LIST_URL = "https://deltaforce.garena.com/zh_tw/news/system"
 HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; DeltaAnnouncementCenter/1.0)"}
 DATE_RE = re.compile(r"(20\d{2})[年/.-](\d{1,2})[月/.-](\d{1,2})日?")
 # Daily updater for the official Taiwan announcement archive.
+# Manual refresh check triggered on 2027-01-01.
 # Conservative filter: omit complete articles containing restricted weapon-related details.
 RESTRICTED = re.compile(r"武器|槍械|槍枝|槍彈|彈藥|子彈|射擊|瞄準|開火|傷害數值|槍口|槍管|彈匣|瞄準鏡|握把|槍托|後座力|射速|穿透|爆炸物|手榴彈|地雷|火箭筒|榴彈|爆破裝置|戰術裝備|武器平衡|槍械平衡")
 
