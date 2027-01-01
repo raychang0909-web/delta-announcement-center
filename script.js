@@ -20,8 +20,15 @@ function render() {
   }
   list.innerHTML = filtered.map(item => `
     <article class="announcement">
-      <time class="date" datetime="${item.date}">${formatDate(item.date)}</time>
-      <div><h3>${escapeHTML(item.title)}</h3><p>${escapeHTML(item.summary)}</p></div>
+      <time class="date" datetime="${escapeHTML(item.date)}">${formatDate(item.date)}</time>
+      <div class="announcement-content">
+        <h3>${escapeHTML(item.title)}</h3>
+        <p>${escapeHTML(item.summary)}</p>
+        <div class="announcement-meta">
+          <span>資料來源：Garena《三角洲行動》官方公告</span>
+          <span class="source-action">完整原文請以官方公告為準</span>
+        </div>
+      </div>
     </article>`).join("");
 }
 function escapeHTML(value) {
@@ -34,7 +41,7 @@ fetch("./announcements.json")
   .then(response => { if (!response.ok) throw new Error("公告資料讀取失敗"); return response.json(); })
   .then(data => {
     announcements = (data.announcements || []).slice().sort((a,b) => b.date.localeCompare(a.date));
-    sourceNote.textContent = `資料來源：${data.source || "官方公告整理"}。資料整理日期：${data.updatedAt || "未提供"}。摘要以版本、模式、活動與修正資訊為主，詳細內容請以官方公告為準。`;
+    sourceNote.textContent = `資料來源：${data.source || "Garena《三角洲行動》官方公告"}。資料整理日期：${data.updatedAt || "未提供"}。本站提供公告重點概括；完整內容及最新異動請以官方公告為準。`;
     render();
   })
   .catch(() => {
