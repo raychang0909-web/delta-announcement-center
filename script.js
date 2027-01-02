@@ -44,7 +44,7 @@ fetch("./announcements.json")
   .then(data => {
     announcements = (data.announcements || []).slice().sort((a,b) => b.date.localeCompare(a.date));
     const checked = data.lastCheckedAt ? `最後檢查：${data.lastCheckedAt}（台灣時間）` : "尚無自動檢查紀錄";
-    sourceNote.textContent = `資料來源：${data.source || "Garena《三角洲行動》官方公告"}。資料更新日期：${data.updatedAt || "未提供"}。每天 17:00 自動檢查；${checked}。僅收錄通過安全篩選的公告。`;
+    sourceNote.textContent = `資料來源：${data.source || "Garena《三角洲行動》官方公告"}。資料更新日期：${data.updatedAt || "未提供"}。每天 17:00 自動檢查；${checked}。每則附官方原文連結。`;
     render();
   })
   .catch(() => {
