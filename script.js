@@ -39,7 +39,7 @@ function escapeHTML(value) {
   })[char]);
 }
 search.addEventListener("input", render);
-fetch("./announcements.json")
+fetch("./announcements.json?v=" + Date.now())
   .then(response => { if (!response.ok) throw new Error("公告資料讀取失敗"); return response.json(); })
   .then(data => {
     announcements = (data.announcements || []).slice().sort((a,b) => b.date.localeCompare(a.date));
