@@ -6,3 +6,8 @@
 @media(max-width:650px){.announcement-meta{align-items:flex-start;flex-direction:column;gap:4px}}
 
 .source-action{color:var(--cyan);font-weight:700;text-decoration:none}.source-action:hover{text-decoration:underline}.source-action.muted{color:#71879e;font-weight:400}
+
+/* Official-source button: make it clearly visible and tappable */
+.source-action{display:inline-block;padding:6px 14px;border:1px solid var(--cyan);border-radius:999px;color:var(--cyan);font-weight:700;font-size:12px;text-decoration:none;white-space:nowrap}
+.source-action:hover{background:var(--cyan);color:#071426;text-decoration:none}
+.source-action.muted{border-color:#3a4f68;color:#71879e;font-weight:400}
